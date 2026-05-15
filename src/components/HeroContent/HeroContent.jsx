@@ -12,10 +12,10 @@ function HeroContent() {
     useEffect(() => {
         const fetchBanners = async () => {
             try {
-                const res = await homeService.getBanners("CONTENT_CAR");
+                const res = await homeService.getBanners("CONTENT");
 
                 const banners = res.data.data
-                    .sort((a, b) => a.order - b.order)
+                    .sort((a, b) => a.orderIndex - b.orderIndex)
                     .map(item => ({
                         id: item.id,
                         src: item.imageUrl,

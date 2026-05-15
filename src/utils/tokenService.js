@@ -43,12 +43,12 @@ export const decodeToken = () => {
 // ===== GET USER INFO =====
 export const getUserFromToken = () => {
     const decoded = decodeToken();
-    return decoded?.email || null; // hoặc decoded?.sub nếu backend dùng sub
+    return decoded?.sub || decoded?.email || null; // hoặc decoded?.sub nếu backend dùng sub
 };
 
 export const getRoleFromToken = () => {
     const decoded = decodeToken();
-    return decoded?.role?.[0] || null; // vì role là array ["ADMIN"]
+    return decoded?.role || null; // vì role là array ["ADMIN"]
 };
 
 // ===== CHECK EXPIRED =====

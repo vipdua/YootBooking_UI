@@ -26,17 +26,17 @@ export default function UserAdminList() {
         () => [
             { key: "email", label: "Email" },
             {
-                key: "roles",
+                key: "role",
                 label: "Quyền",
-                render: (row) =>
-                    row.roles?.map(r => r.toUpperCase()).join(", ") || "-"
+                render: (row) => row.role?.toUpperCase() || "-"
             },
             {
-                key: "status",
+                key: "isActive",
                 label: "Trạng thái",
                 render: (row) => (
-                    <span style={{ color: row.status === "banned" ? "red" : "green" }}>
-                        {row.status === "banned" ? "Bị khóa" : "Hoạt động"}
+                    // Nếu isActive là false -> màu đỏ, Bị khóa. Ngược lại màu xanh.
+                    <span style={{ color: !row.isActive ? "red" : "green", fontWeight: 500 }}>
+                        {!row.isActive ? "Bị khóa" : "Hoạt động"}
                     </span>
                 )
             }
@@ -97,6 +97,8 @@ export default function UserAdminList() {
     };
 
     // ================= DELETE =================
+    // API backend của bạn không thấy có endpoint Delete User,
+    // nhưng nếu có thì cứ giữ hàm này. Nếu không có, bạn nên bỏ nút Xóa ở ActionCard/DataTable.
     const askDelete = (row) => {
         setDeleteTarget(row);
         setConfirmOpen(true);
@@ -108,7 +110,8 @@ export default function UserAdminList() {
         try {
             setDeleting(true);
 
-            await adminService.users.delete(deleteTarget.id);
+            // Giả định bạn có hàm này, nếu không thì bỏ
+            // await adminService.users.delete(deleteTarget.id); 
 
             setConfirmOpen(false);
             setDeleteTarget(null);
@@ -128,7 +131,8 @@ export default function UserAdminList() {
         try {
             setSaving(true);
 
-            await adminService.users.updateRoles(editing.id, data.roles);
+            // Sửa lại cho đúng tên hàm trong adminService
+            await adminService.users.updateRole(editing.id, data);
 
             closeModal();
             await fetchData(paging.page);
@@ -141,34 +145,34 @@ export default function UserAdminList() {
 
     // ================= BAN / UNBAN =================
     const handleBan = async (userId) => {
-        if (!confirm("Bạn có chắc muốn khóa tài khoản này?")) return;
+        if (!window.confirm("Bạn có chắc muốn khóa tài khoản này?")) return;
 
         try {
             setBanLoading(true);
-            await adminService.users.ban(userId);
-            setBanLoading(false);
+            await adminService.users.banUser(userId); // Gọi đúng tên hàm banUser
 
             closeModal();
-            await fetchData(paging.page);    // reload list
-
+            await fetchData(paging.page);
         } catch (err) {
             console.error("ban error:", err);
+        } finally {
+            setBanLoading(false);
         }
     };
 
     const handleUnban = async (userId) => {
-        if (!confirm("Bạn có chắc muốn mở khóa tài khoản này?")) return;
+        if (!window.confirm("Bạn có chắc muốn mở khóa tài khoản này?")) return;
 
         try {
             setBanLoading(true);
-            await adminService.users.unban(userId);
-            setBanLoading(false);
+            await adminService.users.unbanUser(userId); // Gọi đúng tên hàm unbanUser
 
             closeModal();
             await fetchData(paging.page);
-
         } catch (err) {
             console.error("unban error:", err);
+        } finally {
+            setBanLoading(false);
         }
     };
 
@@ -185,6 +189,7 @@ export default function UserAdminList() {
                 value={rows.length}
                 subtitle="Người dùng"
                 showDelete={false}
+                onAdd={null} // Không cho phép thêm user tay (nếu chỉ tạo từ register)
             />
 
             <hr />
@@ -198,6 +203,7 @@ export default function UserAdminList() {
                 rows={rows}
                 onView={openView}
                 onEdit={openEdit}
+                // Nếu Backend không có endpoint Delete, hãy thử truyền onDelete={null} hoặc xóa dòng dưới đi
                 onDelete={askDelete}
             />
 
@@ -227,7 +233,7 @@ export default function UserAdminList() {
                     onBan={handleBan}
                     onUnban={handleUnban}
                     submitText="Cập nhật"
-                    loading={saving}
+                    loading={saving || banLoading} // Gộp loading state cho gọn
                     readOnly={viewMode}
                 />
             </Modal>

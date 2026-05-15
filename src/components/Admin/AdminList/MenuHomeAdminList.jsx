@@ -16,7 +16,7 @@ export default function MenuHomeAdminList() {
     const [deleting, setDeleting] = useState(false);
     const [deleteTarget, setDeleteTarget] = useState(null);
 
-    const [position, setPosition] = useState("HERO_CAR");
+    const [position, setPosition] = useState("HERO");
 
     const columns = useMemo(
         () => [
@@ -210,10 +210,9 @@ export default function MenuHomeAdminList() {
                         fontWeight: 600
                     }}
                 >
-                    <option value="HERO_CAR">Hero Banner</option>
+                    <option value="HERO">Hero Banner</option>
                     <option value="HOME_GRID">Home Grid</option>
-                    <option value="CONTENT_CAR">Content</option>
-                    <option value="FEATURED_CAR">Featured</option>
+                    <option value="CONTENT">Content</option>
                 </select>
             </div>
 

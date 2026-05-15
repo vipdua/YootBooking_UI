@@ -11,27 +11,20 @@ import ProtectedRoute from "./ProtectedRoute";
 import AdminLayout from "../components/Admin/AdminLayout/AdminLayout";
 import ListMenuHome from "@/pages/Admin/Menu-Home";
 import ListMenuHeaderFooter from "@/pages/Admin/Menu-Header-Footer";
-import CarListPage from "../pages/CarList";
-import CarDetailPage from "../pages/CarDetail";
-import OrderPage from "@/pages/Order";
-import OrderManagementPage from "@/pages/OrderManagementPage";
 import ListCategory from "@/pages/Admin/Category";
-import ListBrandes from "@/pages/Admin/Brandes";
-import ListCarSeries from "@/pages/Admin/CarSeries";
-import ListCars from "@/pages/Admin/Cars";
-import ListCarsSpecifications from "@/pages/Admin/CarsSpecifications";
-import ListColors from "@/pages/Admin/Color";
-import ListCarColors from "@/pages/Admin/CarColor";
 import PaymentResultPage from "@/pages/PaymentResultPage";
-import OrderDetailPage from "@/pages/OrderDetail";
-import MyOrderPage from "@/pages/MyOrder";
-import ListBranches from "@/pages/Admin/Branches";
 import ProfilePage from "@/pages/ProfilePage";
 import ListUsers from "@/pages/Admin/User";
-import Booking from "@/pages/Booking";
-import BookingSuccess from "@/pages/BookingSuccess";
-import BookingManagementPage from "@/pages/BookingManagementPage";
-import ListBookingTimeSlots from "@/pages/Admin/BookingTimeSlot";
+import ServiceListPage from "@/pages/ServiceListPage";
+import ServiceDetailPage from "@/pages/ServiceDetailPage";
+import AppointmentPage from "@/pages/AppointmentPage";
+import AppointmentManagementPage from "@/pages/AppointmentManagementPage";
+import MyAppointmentPage from "@/pages/MyAppointmentPage";
+import ListStaff from "@/pages/Admin/Staffs";
+import ListBookingService from "@/pages/Admin/BookingService";
+import ListSchedule from "@/pages/Admin/Schedule";
+import ListBlockedSlots from "@/pages/Admin/BlockedSlot";
+import ChatPage from "@/pages/ChatPage";
 
 export default function AppRoutes() {
     return (
@@ -40,8 +33,10 @@ export default function AppRoutes() {
             {/* ===== PUBLIC ===== */}
             <Route element={<MainLayout />}>
                 <Route path="/home" element={<Home />} />
-                <Route path="/models" element={<CarListPage />} />
-                <Route path="/models/:slug" element={<CarDetailPage />} />
+                <Route path="/services" element={<ServiceListPage />} />
+                <Route path="/services/:id" element={<ServiceDetailPage />} />
+                <Route path="/appointment" element={<AppointmentPage />} />
+                <Route path="/chat" element={<ChatPage />} />
             </Route>
 
             {/* ===== AUTH ===== */}
@@ -52,24 +47,13 @@ export default function AppRoutes() {
             <Route path="/otpverify" element={<OTPVerifyPassword />} />
             <Route path="/otpverifyforgotpassword" element={<OTPVerifyForgotPassword />} />
 
-            {/* ===== USER / ADMIN / SALE ===== */}
-            <Route element={<ProtectedRoute allowedRoles={["USER", "ADMIN", "SALE"]} />}>
+            {/* ===== USER / ADMIN / STAFF ===== */}
+            <Route element={<ProtectedRoute allowedRoles={["USER", "ADMIN", "STAFF"]} />}>
                 <Route element={<MainLayout />}>
                     <Route path="/profile" element={<ProfilePage />} />
-                    <Route path="/order" element={<OrderPage />} />
-                    <Route path="/orderdetail/:id" element={<OrderDetailPage />} />
                     <Route path="/payment-result" element={<PaymentResultPage />} />
-                    <Route path="/my-orders" element={<MyOrderPage />} />
-                    <Route path="/booking" element={<Booking />} />
-                    <Route path="/booking-success/:id" element={<BookingSuccess />} />
-                </Route>
-            </Route>
-
-            {/* ===== SALE ONLY ===== */}
-            <Route element={<ProtectedRoute allowedRoles={["SALE"]} />}>
-                <Route element={<MainLayout />}>
-                    <Route path="/ordermanager" element={<OrderManagementPage />} />
-                    <Route path="/bookingmanager" element={<BookingManagementPage />} />
+                    <Route path="/my-appointments" element={<MyAppointmentPage />} />
+                    <Route path="/appointmentmanager" element={<AppointmentManagementPage />} />
                 </Route>
             </Route>
 
@@ -78,16 +62,12 @@ export default function AppRoutes() {
                 <Route path="/admin" element={<AdminLayout />}>
                     <Route path="Menu-Home" element={<ListMenuHome />} />
                     <Route path="Menu-Header-Footer" element={<ListMenuHeaderFooter />} />
-                    <Route path="danh-muc-xe" element={<ListCategory />} />
-                    <Route path="thuong-hieu-xe" element={<ListBrandes />} />
-                    <Route path="dong-xe" element={<ListCarSeries />} />
-                    <Route path="xe" element={<ListCars />} />
-                    <Route path="thong-so-ky-thuat" element={<ListCarsSpecifications />} />
-                    <Route path="list-mau-xe" element={<ListColors />} />
-                    <Route path="mau-xe" element={<ListCarColors />} />
-                    <Route path="chi-nhanh" element={<ListBranches />} />
+                    <Route path="danh-muc" element={<ListCategory />} />
+                    <Route path="nhan-vien" element={<ListStaff />} />
+                    <Route path="dich-vu" element={<ListBookingService />} />
+                    <Route path="lich-trinh" element={<ListSchedule />} />
+                    <Route path="huy-lich-trinh" element={<ListBlockedSlots />} />
                     <Route path="nguoi-dung" element={<ListUsers />} />
-                    <Route path="lich-lai-thu" element={<ListBookingTimeSlots />} />
                 </Route>
             </Route>
 

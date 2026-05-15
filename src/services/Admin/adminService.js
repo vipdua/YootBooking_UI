@@ -3,36 +3,6 @@ import publicRequest from "@/services/publicRequest";
 
 export const adminService = {
 
-    //     banners: {
-    //     get(position) {
-    //       return publicRequest.get("/banners", { params: { position } });
-    //     },
-    //     create(data) {
-    //       return axiosClient.post("/banners", data);
-    //     },
-    //     move(data) {
-    //       return axiosClient.patch("/banners/move", data);
-    //     },
-    //     delete(data) {
-    //       return axiosClient.delete("/banners", { data });
-    //     }
-    //   },
-
-    //   menus: {
-    //     get(params) {
-    //       return publicRequest.get("/menus", { params });
-    //     },
-    //     create(data) {
-    //       return axiosClient.post("/menus", data);
-    //     },
-    //     move(data) {
-    //       return axiosClient.patch("/menus/move", data);
-    //     },
-    //     delete(data) {
-    //       return axiosClient.delete("/menus", { data });
-    //     }
-    //   },
-
     // GET menus
     getBanners(position) {
         return publicRequest.get("/banners", {
@@ -188,6 +158,99 @@ export const adminService = {
         }
     },
 
+    staffs: {
+        // ================= GET ALL =================
+        getAll(params) {
+            return axiosClient.get("/staff", { params });
+        },
+
+        // ================= GET AVAILABLE =================
+        getAvailable(params) {
+            return publicRequest.get("/staff/available", { params });
+        },
+
+        // ================= GET BY ID =================
+        getById(id) {
+            return axiosClient.get(`/staff/${id}`);
+        },
+
+        // ================= CREATE =================
+        create(data) {
+            // data ở đây đã là FormData từ form gửi lên
+            return axiosClient.post("/staff", data, {
+                headers: { "Content-Type": "multipart/form-data" },
+            });
+        },
+
+        // ================= UPDATE =================
+        update(id, data) {
+            // data ở đây đã là FormData từ form gửi lên
+            return axiosClient.put(`/staff/${id}`, data, {
+                headers: { "Content-Type": "multipart/form-data" },
+            });
+        },
+
+        // ================= DELETE =================
+        delete(id) {
+            return axiosClient.delete(`/staff/${id}`);
+        },
+    },
+
+    services: {
+        // ================= GET ALL =================
+        getAll(params) {
+            return axiosClient.get("/services", { params });
+        },
+
+        // ================= GET BY ID =================
+        getById(id) {
+            return axiosClient.get(`/services/${id}`);
+        },
+
+        // ================= CREATE =================
+        create(data) {
+            // data truyền vào đây đã là FormData từ form gửi lên
+            return axiosClient.post("/services", data, {
+                headers: { "Content-Type": "multipart/form-data" }
+            });
+        },
+
+        // ================= UPDATE =================
+        update(id, data) {
+            // data truyền vào đây đã là FormData từ form gửi lên
+            return axiosClient.put(`/services/${id}`, data, {
+                headers: { "Content-Type": "multipart/form-data" }
+            });
+        },
+
+        // ================= DELETE =================
+        delete(id) {
+            return axiosClient.delete(`/services/${id}`);
+        },
+    },
+
+    schedules: {
+        // ================= GET ALL =================
+        getAll(params) {
+            return axiosClient.get("/schedules", { params });
+        },
+
+        // ================= CREATE =================
+        create(data) {
+            return axiosClient.post("/schedules", data);
+        },
+
+        // ================= UPDATE =================
+        update(id, data) {
+            return axiosClient.put(`/schedules/${id}`, data);
+        },
+
+        // ================= DELETE =================
+        delete(id) {
+            return axiosClient.delete(`/schedules/${id}`);
+        },
+    },
+
     colors: {
         getAll(params) {
             return publicRequest.get("/colors", { params });
@@ -253,25 +316,42 @@ export const adminService = {
         },
 
         // Cập nhật role
-        updateRoles(userId, roles) {
-            return axiosClient.put(`/users/${userId}/roles`, {
-                roles: roles
-            });
+        updateRole(id, data) {
+            return axiosClient.put(`/users/${id}/role`, data);
         },
 
         // Khóa user
-        ban(userId) {
-            return axiosClient.put(`/users/${userId}/ban`);
+        banUser(id) {
+            return axiosClient.put(`/users/${id}/ban`);
         },
 
         // Mở khóa user
-        unban(userId) {
-            return axiosClient.put(`/users/${userId}/unban`);
+        unbanUser(id) {
+            return axiosClient.put(`/users/${id}/unban`);
         },
 
         // Xóa user
         delete(userId) {
             return axiosClient.delete(`/users/${userId}`);
         }
-    }
+    },
+
+    blockedSlots: {
+        // ================= GET ALL =================
+        // Nhận vào page, size từ PagingRequestDTO
+        getAll(params) {
+            return axiosClient.get("/blocked-slots", { params });
+        },
+
+        // ================= CREATE =================
+        // Backend dùng @RequestBody -> Gửi Object JSON bình thường
+        create(data) {
+            return axiosClient.post("/blocked-slots", data);
+        },
+
+        // ================= DELETE =================
+        delete(id) {
+            return axiosClient.delete(`/blocked-slots/${id}`);
+        },
+    },
 };

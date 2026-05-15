@@ -10,10 +10,10 @@ function HeroGrid() {
     useEffect(() => {
         const fetchBanners = async () => {
             try {
-                const res = await homeService.getBanners("FEATURED_CAR");
+                const res = await homeService.getBanners("HOME_GRID");
 
                 const banners = res.data.data
-                    .sort((a, b) => a.order - b.order)
+                    .sort((a, b) => a.orderIndex - b.orderIndex)
                     .map(item => ({
                         id: item.id,
                         img: item.imageUrl,

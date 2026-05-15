@@ -4,7 +4,7 @@ import "@/components/Admin/FormControls/FormControls.scss";
 
 const emptyForm = {
     email: "",
-    roles: [],
+    role: "USER", // Mặc định gán là USER
     isBanned: false,
 };
 
@@ -25,26 +25,25 @@ export default function UserForm({
         setForm({
             ...emptyForm,
             ...initialValues,
-            roles: initialValues?.roles?.map(r => r.toUpperCase()) || [],
-            isBanned: initialValues?.status === "banned"
+            // Đổi từ mảng sang 1 chuỗi duy nhất, mặc định là USER nếu rỗng
+            role: initialValues?.role?.toUpperCase() || "USER",
+            isBanned: initialValues ? !initialValues.isActive : false
         });
         setErrors({});
     }, [initialValues]);
 
     const setField = (key, value) => {
         if (readOnly) return;
-
         setForm((prev) => ({ ...prev, [key]: value }));
         setErrors((prev) => ({ ...prev, [key]: undefined }));
     };
 
     const validate = () => {
         if (readOnly) return true;
-
         const e = {};
 
-        if (!form.roles || form.roles.length === 0) {
-            e.roles = "Vui lòng chọn ít nhất 1 quyền";
+        if (!form.role) {
+            e.role = "Vui lòng chọn quyền cho tài khoản";
         }
 
         setErrors(e);
@@ -56,24 +55,11 @@ export default function UserForm({
         if (readOnly) return;
         if (!validate()) return;
 
+        // Trả về đúng 1 trường 'role' duy nhất, có thể .toLowerCase() hoặc giữ nguyên 
+        // tùy thuộc vào Enum của Java Backend (thường Enum Java viết HOA, tôi để nguyên nhé)
         await onSubmit?.({
-            roles: form.roles.map(r => r.toLowerCase())
+            role: form.role
         });
-    };
-
-    const toggleRole = (role) => {
-        if (readOnly) return;
-
-        const exists = form.roles.includes(role);
-
-        if (exists) {
-            setField(
-                "roles",
-                form.roles.filter((r) => r !== role)
-            );
-        } else {
-            setField("roles", [...form.roles, role]);
-        }
     };
 
     return (
@@ -81,31 +67,40 @@ export default function UserForm({
             {/* EMAIL */}
             <Input
                 label="Email"
-                value={form.email}
+                value={form.email || ""}
                 disabled
             />
 
-            {/* ROLES */}
+            {/* ROLE (RADIO BUTTONS) */}
             <div style={{ marginTop: 12 }}>
                 <label>Quyền</label>
-
-                <div style={{ display: "flex", gap: 10, marginTop: 6 }}>
-                    {["USER", "SALE", "ADMIN"].map((role) => (
-                        <label key={role} style={{ cursor: "pointer" }}>
+                <div style={{ display: "flex", gap: 15, marginTop: 6 }}>
+                    {["USER", "STAFF", "ADMIN"].map((roleOption) => (
+                        <label
+                            key={roleOption}
+                            style={{
+                                cursor: readOnly ? "not-allowed" : "pointer",
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 4
+                            }}
+                        >
                             <input
-                                type="checkbox"
-                                checked={form.roles.includes(role)}
-                                onChange={() => toggleRole(role)}
+                                type="radio"
+                                name="userRole" // Cùng name thì trình duyệt tự hiểu chỉ được chọn 1
+                                value={roleOption}
+                                checked={form.role === roleOption}
+                                onChange={(e) => setField("role", e.target.value)}
                                 disabled={loading || readOnly}
                             />
-                            {" "}{role}
+                            {roleOption}
                         </label>
                     ))}
                 </div>
 
-                {errors.roles && (
-                    <div style={{ color: "red", fontSize: 12 }}>
-                        {errors.roles}
+                {errors.role && (
+                    <div style={{ color: "red", fontSize: 12, marginTop: 4 }}>
+                        {errors.role}
                     </div>
                 )}
             </div>
@@ -113,12 +108,11 @@ export default function UserForm({
             {/* STATUS */}
             <div style={{ marginTop: 16 }}>
                 <label>Trạng thái</label>
-
                 <div style={{ marginTop: 6 }}>
                     {form.isBanned ? (
-                        <span style={{ color: "red" }}>Đã bị khóa</span>
+                        <span style={{ color: "red", fontWeight: 500 }}>Đã bị khóa</span>
                     ) : (
-                        <span style={{ color: "green" }}>Hoạt động</span>
+                        <span style={{ color: "green", fontWeight: 500 }}>Hoạt động</span>
                     )}
                 </div>
             </div>

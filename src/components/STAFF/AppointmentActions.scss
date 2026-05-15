@@ -1,0 +1,149 @@
+.appointment-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    &__btn {
+
+        border: none;
+
+        border-radius: 10px;
+
+        padding: 8px 14px;
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+        cursor: pointer;
+
+        transition: all 0.25s ease;
+
+        color: #ffffff;
+
+        &:hover {
+
+            transform: translateY(-2px);
+        }
+
+        &:disabled {
+
+            opacity: 0.6;
+
+            cursor: not-allowed;
+        }
+
+        // ================= PAID =================
+        &.paid {
+
+            background:
+                linear-gradient(135deg,
+                    #f59e0b,
+                    #d97706);
+
+            box-shadow:
+                0 4px 14px rgba(245,
+                    158,
+                    11,
+                    0.35);
+
+            &:hover {
+
+                box-shadow:
+                    0 8px 20px rgba(245,
+                        158,
+                        11,
+                        0.45);
+            }
+        }
+
+        // ================= CONFIRM =================
+        &.confirm {
+
+            background:
+                linear-gradient(135deg,
+                    #3b82f6,
+                    #2563eb);
+
+            box-shadow:
+                0 4px 14px rgba(59,
+                    130,
+                    246,
+                    0.35);
+
+            &:hover {
+
+                box-shadow:
+                    0 8px 20px rgba(59,
+                        130,
+                        246,
+                        0.45);
+            }
+        }
+
+        // ================= COMPLETE =================
+        &.complete {
+
+            background:
+                linear-gradient(135deg,
+                    #10b981,
+                    #059669);
+
+            box-shadow:
+                0 4px 14px rgba(16,
+                    185,
+                    129,
+                    0.35);
+
+            &:hover {
+
+                box-shadow:
+                    0 8px 20px rgba(16,
+                        185,
+                        129,
+                        0.45);
+            }
+        }
+
+        // ================= CANCEL =================
+        &.cancel {
+
+            background:
+                linear-gradient(135deg,
+                    #ef4444,
+                    #dc2626);
+
+            box-shadow:
+                0 4px 14px rgba(239,
+                    68,
+                    68,
+                    0.35);
+
+            &:hover {
+
+                box-shadow:
+                    0 8px 20px rgba(239,
+                        68,
+                        68,
+                        0.45);
+            }
+        }
+    }
+}
+
+// ================= RESPONSIVE =================
+@media (max-width: 768px) {
+
+    .appointment-actions {
+
+        flex-direction: column;
+
+        &__btn {
+
+            width: 100%;
+        }
+    }
+}

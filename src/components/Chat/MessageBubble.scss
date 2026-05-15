@@ -1,0 +1,131 @@
+.message-bubble {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 10px;
+
+    width: 100%;
+
+    margin-bottom: 18px;
+
+    // ================= MINE =================
+    &.mine {
+
+        justify-content: flex-end;
+
+        .message-bubble__content {
+
+            align-items: flex-end;
+        }
+
+        .message-bubble__text {
+
+            background:
+                linear-gradient(135deg,
+                    #2563eb,
+                    #3b82f6);
+
+            color: white;
+
+            border-bottom-right-radius: 6px;
+        }
+
+        .message-bubble__time {
+
+            text-align: right;
+        }
+    }
+
+    // ================= OTHER =================
+    &.other {
+
+        justify-content: flex-start;
+
+        .message-bubble__content {
+
+            align-items: flex-start;
+        }
+
+        .message-bubble__text {
+
+            background:
+                rgba(255,
+                    255,
+                    255,
+                    0.08);
+
+            color: white;
+
+            border-bottom-left-radius: 6px;
+        }
+    }
+
+    // ================= AVATAR =================
+    &__avatar {
+
+        width: 36px;
+        height: 36px;
+
+        border-radius: 50%;
+
+        object-fit: cover;
+
+        flex-shrink: 0;
+
+        margin-bottom: 18px;
+    }
+
+    // ================= CONTENT =================
+    &__content {
+
+        display: flex;
+
+        flex-direction: column;
+
+        max-width: 360px;
+
+        gap: 4px;
+    }
+
+    // ================= NAME =================
+    &__name {
+
+        font-size: 12px;
+
+        color: #94a3b8;
+
+        padding: 0 6px;
+    }
+
+    // ================= TEXT =================
+    &__text {
+
+        padding: 12px 16px;
+
+        border-radius: 18px;
+
+        font-size: 14px;
+
+        line-height: 1.5;
+
+        word-break: break-word;
+
+        box-shadow:
+            0 4px 12px rgba(0,
+                0,
+                0,
+                0.18);
+    }
+
+    // ================= TIME =================
+    &__time {
+
+        font-size: 11px;
+
+        color: #64748b;
+
+        padding: 0 6px;
+    }
+}

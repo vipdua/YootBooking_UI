@@ -61,5 +61,41 @@ export const bookingService = {
         delete(id) {
             return axiosClient.delete(`/booking-time-slots/${id}`);
         },
-    }
+    },
+
+    // ================= GET ALL =================
+    getServices(params = {}) {
+        return publicRequest.get("/services", {
+            params: params
+        });
+    },
+
+    getServiceById(id) {
+        return publicRequest.get(`/services/${id}`);
+    },
+
+    // ================= CREATE =================
+    createService(data) {
+        return axiosClient.post("/services", data);
+    },
+
+    // ================= UPDATE =================
+    updateService(id, data) {
+        return axiosClient.put(`/services/${id}`, data);
+    },
+
+    // ================= DELETE =================
+    deleteService(id) {
+        return axiosClient.delete(`/services/${id}`);
+    },
+
+    // ================= CATEGORIES =================
+
+    // GET ALL CATEGORIES
+    getCategories(params = {}) {
+        return publicRequest.get("/categories", {
+            params: params
+        });
+    },
+
 };

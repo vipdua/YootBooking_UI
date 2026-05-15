@@ -299,3 +299,20 @@
         font-size: 13px;
     }
 }
+
+.Field__select--multiple {
+    min-height: 140px;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.Field__select--multiple option {
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+
+.Field__select--multiple option:checked {
+    background: #4f46e5 linear-gradient(0deg, #4f46e5 0%, #4f46e5 100%);
+    color: #fff;
+}

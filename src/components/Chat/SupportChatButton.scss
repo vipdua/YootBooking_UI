@@ -1,0 +1,44 @@
+.support-chat-button {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    z-index: 999;
+
+    border: none;
+    border-radius: 999px;
+
+    padding: 14px 20px;
+
+    background: linear-gradient(135deg,
+            #3b82f6,
+            #2563eb);
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(37,
+            99,
+            235,
+            0.4);
+
+    transition: all 0.25s ease;
+
+    &:hover {
+
+        transform:
+            translateY(-2px);
+
+        box-shadow:
+            0 14px 40px rgba(37,
+                99,
+                235,
+                0.55);
+    }
+}

@@ -24,16 +24,26 @@ export default function CategoryForm({
             ...emptyForm,
             ...initialValues,
         });
+
         setErrors({});
     }, [initialValues]);
 
+    // ================= SET FIELD =================
     const setField = (key, value) => {
         if (readOnly) return;
 
-        setForm((prev) => ({ ...prev, [key]: value }));
-        setErrors((prev) => ({ ...prev, [key]: undefined }));
+        setForm((prev) => ({
+            ...prev,
+            [key]: value,
+        }));
+
+        setErrors((prev) => ({
+            ...prev,
+            [key]: undefined,
+        }));
     };
 
+    // ================= VALIDATE =================
     const validate = () => {
         if (readOnly) return true;
 
@@ -44,12 +54,16 @@ export default function CategoryForm({
         }
 
         setErrors(e);
+
         return Object.keys(e).length === 0;
     };
 
+    // ================= SUBMIT =================
     const handleSubmit = async (e) => {
         e.preventDefault();
+
         if (readOnly) return;
+
         if (!validate()) return;
 
         try {
@@ -61,7 +75,7 @@ export default function CategoryForm({
         } catch (err) {
             setErrors((prev) => ({
                 ...prev,
-                name: err.message || "Đã xảy ra lỗi"
+                name: err.message || "Đã xảy ra lỗi",
             }));
         }
     };
@@ -83,8 +97,10 @@ export default function CategoryForm({
             <Textarea
                 label="Mô tả"
                 value={form.description}
-                onChange={(e) => setField("description", e.target.value)}
-                placeholder="Nhập mô tả"
+                onChange={(e) =>
+                    setField("description", e.target.value)
+                }
+                placeholder="Nhập mô tả category"
                 rows={4}
                 disabled={loading || readOnly}
             />

@@ -1,76 +1,224 @@
 .payment-result {
-    background: #fff;
-    padding: 30px;
-    border-radius: 12px;
-    width: 400px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 
+    width: 100%;
+
+    max-width: 620px;
+
+    margin:
+        80px auto;
+
+    padding:
+        48px;
+
+    background: #ffffff;
+
+    border-radius: 32px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.08);
+
+    text-align: center;
+
+    // ================= ICON =================
     &__icon {
-        font-size: 60px;
-        margin-bottom: 10px;
+
+        width: 110px;
+
+        height: 110px;
+
+        margin:
+            0 auto 28px;
+
+        border-radius: 50%;
+
+        background:
+            linear-gradient(135deg,
+                #f8f8f8,
+                #ffffff);
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 54px;
+
+        box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.08);
     }
 
+    // ================= TITLE =================
     &__title {
-        font-size: 22px;
-        font-weight: 600;
+
+        font-size: 34px;
+
+        font-weight: 800;
+
+        margin-bottom: 16px;
 
         &--success {
-            color: #2ecc71;
+
+            color: #16a34a;
         }
 
         &--fail {
-            color: #e74c3c;
+
+            color: #dc2626;
         }
     }
 
+    // ================= MESSAGE =================
     &__message {
-        margin-top: 10px;
-        color: #555;
+
+        font-size: 16px;
+
+        line-height: 1.8;
+
+        color: #666666;
+
+        margin-bottom: 30px;
     }
 
+    // ================= INFO =================
     &__info {
-        margin-top: 15px;
-        font-size: 14px;
-        color: #777;
+
+        background: #f9f9f9;
+
+        border-radius: 20px;
+
+        padding:
+            22px;
+
+        margin-bottom: 34px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 14px;
 
         div {
-            margin-bottom: 4px;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            color: #222222;
         }
     }
 
+    // ================= ACTIONS =================
     &__actions {
-        margin-top: 20px;
+
+        display: flex;
+
+        justify-content: center;
     }
 }
 
+// ================= BUTTON =================
 .Btn {
-    transition: all 0.2s ease;
 
-    &:hover {
-        transform: translateY(-1px);
+    min-width: 220px;
+
+    height: 56px;
+
+    border: none;
+
+    border-radius: 18px;
+
+    padding:
+        0 28px;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+    &--primary {
+
+        background: #111111;
+
+        color: #ffffff;
+
+        &:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.16);
+        }
+    }
+
+    &--danger {
+
+        background: #dc2626;
+
+        color: #ffffff;
+
+        &:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 12px 30px rgba(220, 38, 38, 0.18);
+        }
     }
 }
 
-.payment-result {
-    animation: fadeIn 0.3s ease;
-}
+// ================= RESPONSIVE =================
+@media (max-width: 768px) {
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@media (max-width: 480px) {
     .payment-result {
-        width: 90%;
-        padding: 20px;
+
+        margin:
+            50px 16px;
+
+        padding:
+            36px 24px;
+
+        border-radius: 26px;
+
+        &__icon {
+
+            width: 90px;
+
+            height: 90px;
+
+            font-size: 42px;
+        }
+
+        &__title {
+
+            font-size: 28px;
+        }
+
+        &__message {
+
+            font-size: 15px;
+        }
+
+        &__info {
+
+            padding:
+                18px;
+        }
+    }
+
+    .Btn {
+
+        width: 100%;
+
+        min-width: unset;
+
+        height: 54px;
+
+        border-radius: 16px;
+
+        font-size: 14px;
     }
 }

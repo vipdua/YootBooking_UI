@@ -82,8 +82,8 @@ export default function ProfileForm() {
                 <div>
                     <label>Phone</label>
                     <input
-                        name="phoneNumber"
-                        value={form.phoneNumber || ""}
+                        name="phone"
+                        value={form.phone || ""}
                         onChange={handleChange}
                     />
                 </div>

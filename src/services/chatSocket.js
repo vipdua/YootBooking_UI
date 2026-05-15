@@ -5,9 +5,13 @@ import env from "@/config/Config";
 let socket = null;
 let messageHandler = null;
 let statusHandler = null;
+const ENABLE_SOCKET = false;
 
 export const chatSocket = {
     connect(onMessageReceived, onStatusChanged) {
+
+        if (!ENABLE_SOCKET) return;
+
         const token = getAccessToken();
 
         if (!token) {

@@ -1,0 +1,243 @@
+.conversation-sidebar {
+
+    width: 340px;
+
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    border-right:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    background:
+        linear-gradient(180deg,
+            #0f172a,
+            #111827);
+
+    backdrop-filter:
+        blur(12px);
+
+    // ================= HEADER =================
+    &__header {
+
+        padding: 22px 20px;
+
+        border-bottom:
+            1px solid rgba(255, 255, 255, 0.06);
+
+        h2 {
+
+            font-size: 28px;
+
+            font-weight: 700;
+
+            color: white;
+
+            letter-spacing: -0.5px;
+        }
+    }
+
+    // ================= LIST =================
+    &__list {
+
+        flex: 1;
+
+        overflow-y: auto;
+
+        scrollbar-width: thin;
+
+        scrollbar-color:
+            rgba(255, 255, 255, 0.15) transparent;
+
+        &::-webkit-scrollbar {
+
+            width: 6px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+
+            background:
+                rgba(255, 255, 255, 0.15);
+
+            border-radius: 20px;
+        }
+    }
+
+    // ================= ITEM =================
+    &__item {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 14px;
+
+        padding: 16px 18px;
+
+        cursor: pointer;
+
+        transition:
+            all 0.22s ease;
+
+        border-bottom:
+            1px solid rgba(255, 255, 255, 0.03);
+
+        position: relative;
+
+        &:hover {
+
+            background:
+                rgba(255, 255, 255, 0.04);
+        }
+
+        &.active {
+
+            background:
+                linear-gradient(135deg,
+                    rgba(59, 130, 246, 0.22),
+                    rgba(37, 99, 235, 0.15));
+
+            &::before {
+
+                content: "";
+
+                position: absolute;
+
+                left: 0;
+                top: 10px;
+                bottom: 10px;
+
+                width: 4px;
+
+                border-radius: 20px;
+
+                background:
+                    #3b82f6;
+            }
+        }
+    }
+
+    // ================= AVATAR =================
+    &__avatar {
+
+        position: relative;
+
+        width: 56px;
+        height: 56px;
+
+        flex-shrink: 0;
+
+        img {
+
+            width: 100%;
+            height: 100%;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            border:
+                2px solid rgba(255, 255, 255, 0.06);
+        }
+    }
+
+    &__online {
+
+        position: absolute;
+
+        right: -1px;
+        bottom: -1px;
+
+        width: 15px;
+        height: 15px;
+
+        border-radius: 50%;
+
+        background: #22c55e;
+
+        border: 3px solid #111827;
+
+        box-shadow:
+            0 0 10px rgba(34, 197, 94, 0.7);
+
+        z-index: 2;
+    }
+
+    // ================= INFO =================
+    &__info {
+
+        flex: 1;
+
+        min-width: 0;
+    }
+
+    // ================= TOP =================
+    &__top {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 10px;
+
+        margin-bottom: 6px;
+
+        h4 {
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            color: white;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+        }
+
+        span {
+
+            font-size: 11px;
+
+            color: #94a3b8;
+
+            flex-shrink: 0;
+        }
+    }
+
+    // ================= LAST MESSAGE =================
+    p {
+
+        font-size: 13px;
+
+        color: #94a3b8;
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+
+        white-space: nowrap;
+
+        line-height: 1.4;
+    }
+
+    // ================= EMPTY =================
+    &__empty {
+
+        padding: 40px 20px;
+
+        text-align: center;
+
+        color: #94a3b8;
+
+        font-size: 14px;
+    }
+
+
+
+}

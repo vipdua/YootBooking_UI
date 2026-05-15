@@ -98,37 +98,28 @@ export default function AvatarHeader() {
                             Hồ sơ
                         </div>
 
-                        {/* CÀI ĐẶT */}
-                        <div
-                            className="dropdown-item"
-                            onClick={() => navigate("/profile")}
-                        >
-                            Cài đặt
-                        </div>
-
-                        {/* SALE */}
-                        {role === "SALE" && (
+                        {(role === "STAFF" || role === "ADMIN") && (
                             <div
                                 className="dropdown-item"
-                                onClick={() => navigate("/ordermanager")}
+                                onClick={() => navigate("/chat")}
                             >
-                                Quản lý đơn hàng
+                                Tin nhắn
                             </div>
                         )}
 
-                        {role === "SALE" && (
+                        {(role === "STAFF" || role === "ADMIN") && (
                             <div
                                 className="dropdown-item"
-                                onClick={() => navigate("/bookingmanager")}
+                                onClick={() => navigate("/appointmentmanager")}
                             >
-                                Quản lý lịch chạy xe
+                                Quản lý lịch sử giao dịch
                             </div>
                         )}
 
-                        {role === "USER" && (
+                        {(role === "USER" || role === "ADMIN") && (
                             <div
                                 className="dropdown-item"
-                                onClick={() => navigate("/my-orders")}
+                                onClick={() => navigate("/my-appointments")}
                             >
                                 Đơn hàng của tôi
                             </div>

@@ -1,0 +1,62 @@
+.appointment-management-page {
+
+    min-height: 100vh;
+
+    background:
+        linear-gradient(180deg,
+            #020617,
+            #0f172a);
+
+    padding: 40px 24px;
+
+    color: #ffffff;
+
+    &__container {
+
+        max-width: 1400px;
+
+        margin: 0 auto;
+    }
+
+    &__header {
+
+        margin-bottom: 30px;
+
+        h2 {
+
+            font-size: 32px;
+
+            font-weight: 800;
+
+            margin-bottom: 10px;
+        }
+
+        p {
+
+            color: #94a3b8;
+
+            font-size: 15px;
+        }
+    }
+
+    &__loading,
+    &__error {
+
+        padding: 20px;
+
+        border-radius: 16px;
+
+        background:
+            rgba(255,
+                255,
+                255,
+                0.04);
+
+        margin-top: 20px;
+    }
+
+    &__error {
+
+        color: #ef4444;
+    }
+}

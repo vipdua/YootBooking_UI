@@ -1,0 +1,17 @@
+.chat-box-container {
+    position: relative;
+    z-index: 100;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 767px) {
+
+    .chat-box-container {
+
+        position: fixed;
+
+        inset: 0;
+
+        z-index: 999;
+    }
+}

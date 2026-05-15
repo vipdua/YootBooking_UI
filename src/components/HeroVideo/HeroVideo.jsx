@@ -15,14 +15,14 @@ function HeroVideo() {
     useEffect(() => {
         const fetchBanners = async () => {
             try {
-                const res = await homeService.getBanners("HERO_CAR");
+                const res = await homeService.getBanners("HERO");
 
                 const banners = res.data.data
-                    .sort((a, b) => a.order - b.order)
+                    .sort((a, b) => a.orderIndex - b.orderIndex)
                     .map(item => ({
                         id: item.id,
                         // tối ưu cloudinary luôn
-                        src: item.videoUrl.replace("/upload/", "/upload/q_auto,f_auto,vc_auto/"),
+                        src: item.videoUrl,
                         title: item.title,
                         content: item.description,
                         link: {

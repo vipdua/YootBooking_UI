@@ -1,0 +1,262 @@
+.service-info {
+
+    width: 100%;
+
+    background: #ffffff;
+
+    padding:
+        100px 20px;
+
+    // ================= CONTAINER =================
+    &__container {
+
+        max-width: 1400px;
+
+        margin: 0 auto;
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr) 420px;
+
+        gap: 60px;
+
+        align-items: start;
+    }
+
+    // ================= CONTENT =================
+    &__content {
+
+        min-width: 0;
+    }
+
+    // ================= CATEGORY =================
+    &__category {
+
+        width: fit-content;
+
+        padding:
+            10px 18px;
+
+        border-radius: 999px;
+
+        background: #f5f5f5;
+
+        color: #a67c52;
+
+        font-size: 13px;
+
+        font-weight: 700;
+
+        letter-spacing: 1px;
+
+        text-transform: uppercase;
+
+        margin-bottom: 24px;
+    }
+
+    // ================= TITLE =================
+    &__title {
+
+        font-size: 52px;
+
+        font-weight: 800;
+
+        line-height: 1.15;
+
+        color: #111111;
+
+        margin-bottom: 30px;
+    }
+
+    // ================= DESCRIPTION =================
+    &__description {
+
+        font-size: 17px;
+
+        line-height: 2;
+
+        color: #555555;
+
+        white-space: pre-line;
+    }
+
+    // ================= SIDEBAR =================
+    &__sidebar {
+
+        position: sticky;
+
+        top: 120px;
+    }
+
+    // ================= CARD =================
+    &__card {
+
+        background: #111111;
+
+        border-radius: 28px;
+
+        padding: 36px;
+
+        color: #ffffff;
+
+        box-shadow:
+            0 18px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    // ================= PRICE =================
+    &__price {
+
+        font-size: 42px;
+
+        font-weight: 800;
+
+        margin-bottom: 30px;
+    }
+
+    // ================= META =================
+    &__meta {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 22px;
+
+        margin-bottom: 36px;
+    }
+
+    &__meta-item {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 16px;
+
+        padding-bottom: 18px;
+
+        border-bottom:
+            1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    &__meta-label {
+
+        font-size: 14px;
+
+        color: rgba(255, 255, 255, 0.72);
+    }
+
+    &__meta-value {
+
+        font-size: 15px;
+
+        font-weight: 600;
+    }
+
+    // ================= STATUS =================
+    &__status {
+
+        padding:
+            8px 14px;
+
+        border-radius: 999px;
+
+        font-size: 13px;
+
+        font-weight: 700;
+
+        &.active {
+
+            background:
+                rgba(46, 204, 113, 0.16);
+
+            color: #2ecc71;
+        }
+    }
+
+    // ================= BUTTON =================
+    &__button {
+
+        width: 100%;
+
+        height: 58px;
+
+        border: none;
+
+        border-radius: 18px;
+
+        background: #a67c52;
+
+        color: #ffffff;
+
+        font-size: 16px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+        transition: all 0.3s ease;
+
+        &:hover {
+
+            transform: translateY(-2px);
+
+            background: #b88a5c;
+        }
+    }
+}
+
+// ================= RESPONSIVE =================
+@media (max-width: 1100px) {
+
+    .service-info {
+
+        &__container {
+
+            grid-template-columns: 1fr;
+
+            gap: 40px;
+        }
+
+        &__sidebar {
+
+            position: relative;
+
+            top: unset;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+
+    .service-info {
+
+        padding:
+            70px 16px;
+
+        &__title {
+
+            font-size: 38px;
+        }
+
+        &__description {
+
+            font-size: 15px;
+
+            line-height: 1.9;
+        }
+
+        &__card {
+
+            padding: 28px;
+        }
+
+        &__price {
+
+            font-size: 34px;
+        }
+    }
+}

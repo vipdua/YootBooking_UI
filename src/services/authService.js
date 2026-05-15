@@ -22,12 +22,12 @@ export const authService = {
 
     // ================= REGISTER =================
     register(data) {
-        return publicRequest.post("/users/register", data);
+        return publicRequest.post("/auth/register", data);
     },
 
     // interceptor đã xử lý
     refreshToken(data) {
-        return publicRequest.post("/auth/refresh-token", data);
+        return publicRequest.post("/auth/refresh", data);
     },
 
     // ================= LOGOUT =================

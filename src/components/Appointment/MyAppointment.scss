@@ -1,0 +1,165 @@
+.my-appointment {
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    padding: 30px 20px;
+
+    &__title {
+
+        font-size: 28px;
+
+        font-weight: 700;
+
+        margin-bottom: 24px;
+
+        color: #111111;
+    }
+
+    &__list {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 18px;
+    }
+
+    &__card {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 18px;
+
+        padding: 18px;
+
+        border-radius: 18px;
+
+        background: #ffffff;
+
+        border: 1px solid #eeeeee;
+
+        transition: all 0.25s ease;
+
+        &:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        img {
+
+            width: 110px;
+
+            height: 80px;
+
+            object-fit: cover;
+
+            border-radius: 12px;
+        }
+
+        .info {
+
+            flex: 1;
+
+            h3 {
+
+                margin-bottom: 10px;
+
+                font-size: 18px;
+
+                font-weight: 700;
+
+                color: #111111;
+            }
+
+            p {
+
+                margin: 5px 0;
+
+                font-size: 14px;
+
+                color: #666666;
+            }
+        }
+
+        .status-box {
+
+            .status {
+
+                padding: 8px 14px;
+
+                border-radius: 999px;
+
+                font-size: 13px;
+
+                font-weight: 600;
+            }
+
+            .pending {
+
+                background:
+                    rgba(250, 204, 21, 0.15);
+
+                color: #ca8a04;
+            }
+
+            .confirmed {
+
+                background:
+                    rgba(59, 130, 246, 0.15);
+
+                color: #2563eb;
+            }
+
+            .paid {
+
+                background:
+                    rgba(168, 85, 247, 0.15);
+
+                color: #9333ea;
+            }
+
+            .completed {
+
+                background:
+                    rgba(34, 197, 94, 0.15);
+
+                color: #16a34a;
+            }
+
+            .cancelled {
+
+                background:
+                    rgba(239, 68, 68, 0.15);
+
+                color: #dc2626;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+
+    .my-appointment {
+
+        &__card {
+
+            flex-direction: column;
+
+            align-items: flex-start;
+
+            img {
+
+                width: 100%;
+
+                height: 180px;
+            }
+        }
+    }
+}
