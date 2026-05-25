@@ -6,6 +6,7 @@ import "./Header.scss";
 import env from "../../config/Config";
 import GlobalSearch from "../GlobalSearch/GlobalSearch";
 import AvatarHeader from "../AvatarHeader/AvatarHeader";
+import NotificationBell from "../NotificationBell/NotificationBell";
 
 export default function Header() {
     const [activeMenu, setActiveMenu] = useState(null);
@@ -229,6 +230,7 @@ export default function Header() {
             <div className={`custom-header-tools ${!isVisible ? "hidden-tools" : ""}`}>
                 <div className="header-tools-inner">
                     <GlobalSearch />
+                    <NotificationBell />
                     <AvatarHeader />
                 </div>
             </div>

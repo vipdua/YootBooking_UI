@@ -72,3 +72,9 @@ export const isAuthenticated = () => {
     const token = getAccessToken();
     return token && !isTokenExpired(token);
 };
+
+// ===== GET CURRENT USER OBJECT =====
+export const getCurrentUser = () => {
+
+    return decodeToken();
+};

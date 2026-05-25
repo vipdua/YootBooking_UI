@@ -1,27 +1,34 @@
-import { ToastContainer, toast } from "react-toastify";
-import 'react-toastify/dist/ReactToastify.css';
-import AppRoutes from '@/routes/AppRoutes'
+import { ToastContainer } from "react-toastify";
+
+import "react-toastify/dist/ReactToastify.css";
+
 import { useEffect } from "react";
-import { chatSocket } from "./services/chatSocket";
+
+import AppRoutes from "@/routes/AppRoutes";
+
+import socketService from "@/services/socketService";
 
 function App() {
+
     useEffect(() => {
 
-        chatSocket.connect((msg) => {
-            console.log("Global message:", msg);
+        socketService.connect(() => {
 
-            if (msg?.content) {
-                toast.info(`📩 ${msg.content}`);
-            }
+            console.log(
+                "Global socket connected"
+            );
         });
 
         return () => {
-            chatSocket.disconnect();
+
+            socketService.disconnect();
         };
+
     }, []);
 
     return (
         <>
+
             <AppRoutes />
 
             <ToastContainer
@@ -30,10 +37,13 @@ function App() {
                 newestOnTop
                 pauseOnHover
                 theme="colored"
-                style={{ zIndex: 9999 }}
+                style={{
+                    zIndex: 9999
+                }}
             />
+
         </>
-    )
+    );
 }
 
 export default App;

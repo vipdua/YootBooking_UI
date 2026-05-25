@@ -118,6 +118,40 @@ class SocketService {
         );
     }
 
+    // ================= SUBSCRIBE NOTIFICATIONS =================
+    subscribeNotifications(
+        userId,
+        callback
+    ) {
+
+        if (
+            !this.client ||
+            !this.connected
+        ) {
+
+            console.warn(
+                "Socket chưa connected"
+            );
+
+            return null;
+        }
+
+        return this.client.subscribe(
+
+            `/topic/notifications/${userId}`,
+
+            (message) => {
+
+                const body =
+                    JSON.parse(
+                        message.body
+                    );
+
+                callback?.(body);
+            }
+        );
+    }
+
     // ================= SEND =================
     sendMessage(data) {
 
